@@ -3,18 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- describes the page for search engines and link previews -->
     <meta
       name="description"
-      content="Portfolio of Bowen Yao, a Minecraft plugin developer building Slimefun addons and web tools."
+      content="Portfolio of Bowen Yao, a Minecraft plugin developer building Slimefun addons and web tools. Two case studies cover a crafting addon and a browser-based item lookup tool."
     />
     <meta name="author" content="Bowen Yao" />
-    <!-- tell the mobile browsers what is the main theme for this page -->
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Bowen Yao | Portfolio" />
@@ -23,21 +16,30 @@
       content="Portfolio of Bowen Yao, a Minecraft plugin developer building Slimefun addons and web tools."
     />
     <meta property="og:url" content="https://ybw0014-f1.netlify.app/" />
-    <!-- <meta
+    <meta
       property="og:image"
-      content="https://ybw0014-f1.netlify.app/workspace.png"
+      content="https://ybw0014-f1.netlify.app/images/case-slimefun-helper.png"
     />
-    <meta property="og:image:alt" content="The f1 repository open in VS Code" /> -->
+    <meta
+      property="og:image:alt"
+      content="The slimefun-helper item page showing a recipe grid for a reinforced alloy ingot"
+    />
     <title>Bowen Yao | Portfolio</title>
     <link rel="canonical" href="https://ybw0014-f1.netlify.app/" />
     <link rel="me" href="https://github.com/ybw0014" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" href="images/favicon.png" />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // Applied before first paint so a dark-theme reader never sees a white flash.
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header>
       <img
         src="images/avatar.png"
@@ -47,43 +49,41 @@
         height="96"
       />
       <h1>Bowen Yao</h1>
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#showcase">Showcase</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <!-- AI Prompt: Add a theme toggle button, use plain svg icon, do not introduce external libraries -->
       <button
         id="theme-toggle"
         class="theme-toggle"
         type="button"
         aria-pressed="false"
-        aria-label="Toggle dark mode"
+        aria-label="Dark theme"
       >
+        <!-- AI Prompt: Add a theme toggle button, use plain svg icon, do not introduce external libraries -->
         <svg
           class="icon-moon"
           viewBox="0 0 24 24"
+          width="20"
+          height="20"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
+          focusable="false"
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
         <svg
           class="icon-sun"
           viewBox="0 0 24 24"
+          width="20"
+          height="20"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
+          focusable="false"
         >
           <circle cx="12" cy="12" r="4" />
           <path
@@ -91,99 +91,276 @@
           />
         </svg>
       </button>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#work">Case studies</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </header>
+
     <main id="main">
-      <section id="hero" aria-labelledby="hero-title">
-        <h2 id="hero-title">Hero</h2>
+      <section id="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">Minecraft plugins, and the web tools around them</h2>
         <p>
-          I'm Bowen Yao, a Minecraft plugin developer. I build plugins and web
-          tools, with an interest in making Slimefun better.
+          I'm Bowen Yao. I create and release various Slimefun addons for server
+          owners to use, as well as some tools players can use outside of the
+          game. The following two examples explain in some detail the process I
+          went through to create each one.
         </p>
       </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Case studies</h2>
+
+        <article aria-labelledby="fastmachines-title">
+          <h3 id="fastmachines-title">
+            FastMachines: crafting without the grid
+          </h3>
+          <p class="summary">
+            The first addon I'll describe removes the need to arrange
+            ingredients in a shape to craft an item, so the player can craft in
+            bulk without remembering patterns.
+          </p>
+
+          <h4>The problem</h4>
+          <p>
+            The vast majority of recipes in both vanilla Minecraft and Slimefun
+            require the player to place the ingredients in a specific pattern.
+            The pattern has to be looked up in the guide or remembered, and then
+            arranged by hand. A machine should need to know which ingredients go
+            in, not where each one sits.
+          </p>
+
+          <h4>What I did</h4>
+          <p>
+            I created an addon with just these machines in
+            it. When a recipe is loaded by this addon, where the ingredients sit
+            in the crafting grid no longer matters. From that point on, a recipe
+            is just a list of the ingredients needed to craft the item.
+          </p>
+          <figure>
+            <svg
+              class="diagram"
+              viewBox="0 0 640 200"
+              role="img"
+              aria-labelledby="fm-diagram-title"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title id="fm-diagram-title">
+                Shaped recipes from four loaders are normalized into one recipe
+                model, which a fast machine then crafts in bulk
+              </title>
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <rect x="8" y="12" width="170" height="46" rx="6" />
+                <rect x="8" y="72" width="170" height="46" rx="6" />
+                <rect x="8" y="132" width="170" height="46" rx="6" />
+                <rect x="234" y="52" width="170" height="86" rx="6" />
+                <rect x="460" y="52" width="170" height="86" rx="6" />
+                <path d="M178 35h28v60h24" />
+                <path d="M178 95h52" />
+                <path d="M178 155h28v-60h24" />
+                <path d="M404 95h34" />
+                <path d="M438 82l14 13-14 13" />
+              </g>
+              <g
+                class="diagram-label"
+                fill="currentColor"
+                font-size="15"
+                font-family="inherit"
+              >
+                <text x="93" y="40" text-anchor="middle">Vanilla recipes</text>
+                <text x="93" y="100" text-anchor="middle">Slimefun recipes</text>
+                <text x="93" y="160" text-anchor="middle">Addon recipes</text>
+                <text x="319" y="86" text-anchor="middle">One recipe model</text>
+                <text x="319" y="108" text-anchor="middle">type + amount</text>
+                <text x="545" y="86" text-anchor="middle">Fast machine</text>
+                <text x="545" y="108" text-anchor="middle">bulk craft</text>
+              </g>
+            </svg>
+            <figcaption>
+              Each recipe source has its own loader. All of them produce the same
+              recipe model, which is what the machines consume.
+            </figcaption>
+          </figure>
+          <p>
+            Other changes were made to the edges. Previously, recipes couldn't
+            be loaded until after the addons that defined them were loaded, so
+            loading was delayed. Now each source of recipes reports its own
+            errors, rather than causing the entire load to fail. Shapeless
+            recipes could also list the same ingredient twice, as two different
+            options; those options are now combined before the machine counts
+            the crafts possible.
+          </p>
+
+          <h4>What changed over time</h4>
+          <ul>
+            <li>
+              A 2024 fix marked the machines as non-hopperable, so a hopper can
+              no longer treat one as another hopper.
+            </li>
+            <li>
+              The plugin was rewritten in Kotlin in April 2025. The rewrite kept
+              the recipe model and replaced the Java boilerplate around it.
+            </li>
+            <li>
+              A 2026 config option switches ingredient matching to Bukkit's own
+              item comparison. It is off by default.
+            </li>
+          </ul>
+
+          <h4>Result</h4>
+          <p>
+            FastMachines now includes vanilla and furnace crafting recipes, the
+            majority of Slimefun recipes, and recipes added by other addons,
+            including InfinityExpansion. It's distributed through Blob builds,
+            and is disabled on official Slimefun builds for 1.21 and higher.
+          </p>
+          <p>
+            <a href="https://github.com/GuizhanCraft/FastMachines"
+              >FastMachines on GitHub</a
+            >
+          </p>
+        </article>
+
+        <article aria-labelledby="helper-title">
+          <h3 id="helper-title">slimefun-helper: looking things up outside the game</h3>
+          <p class="summary">
+            Players are always asking, what is this item, what's it called in
+            the config, and what do I need to make it? Now there's a web-based
+            tool to answer those questions.
+          </p>
+
+          <h4>The problem</h4>
+          <p>
+            Slimefun items have IDs not shown anywhere in the game. Their
+            recipes only live inside the game, in menus you reach while logged
+            in. Because of this, players are unable to easily get the
+            information they need to construct builds, or to modify config
+            files. SFCalc will tell you how many of each material you need to
+            craft an item, but you have to know the item you want to craft
+            first.
+          </p>
+
+          <h4>What I did</h4>
+          <p>
+            With my lookup, you search for an item, rather than navigate to it.
+            Enter either the item's name or ID in the search field and you're
+            presented with a list of matching items. Clicking on an item in the
+            list takes you to a page showing the item's name, ID, the research
+            required to make it, the type of recipe, and the recipe grid. Since
+            the item data is contained in JSON files on the same server as the
+            website, looking up an item requires only one request to the server.
+          </p>
+          <figure>
+            <img
+              src="images/case-slimefun-helper.png"
+              alt="The slimefun-helper detail view for a reinforced alloy ingot, showing its ID, research node, and a three by three recipe grid"
+              width="400"
+              height="640"
+              loading="lazy"
+            />
+            <figcaption>
+              The detail view for one item: ID, research node, and the recipe
+              grid with the ingredient list underneath.
+            </figcaption>
+          </figure>
+          <p>
+            State lives in the URL. Searching adds <code>?item=</code> with the
+            item's ID, so every result has a URL that can be pasted into a chat,
+            and the back button walks back through the items you looked up. Copy
+            buttons sit next to the name and the ID. The site covers eighteen
+            addons, which mostly meant writing the data converter once and
+            keeping the item list current.
+          </p>
+
+          <h4>What I would do differently</h4>
+          <p>
+            The calculator on the page is based on SFCalc-Online. Right now, it
+            only gives you the total of an item's ingredients, not the
+            breakdown. Ideally, it would show each step of the calculation to
+            help with debugging.
+          </p>
+
+          <h4>Result</h4>
+          <p>
+            The site is located at
+            <a href="https://slimefun-helper.guizhanss.cn"
+              >slimefun-helper.guizhanss.cn</a
+            >
+            and its mirror
+            <a href="https://slimefun-helper.guizhanss.net"
+              >slimefun-helper.guizhanss.net</a
+            >. I refer players there to find out which addon an item is in.
+            While creating the site, I realized the same principles should be
+            used when creating any other project. State should be in the URL and
+            searching should be done with one field to navigate the site.
+          </p>
+          <p>
+            <a href="https://github.com/ybw0014/slimefun-helper"
+              >slimefun-helper on GitHub</a
+            >
+          </p>
+        </article>
+      </section>
+
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <p>
-          This is a portfolio project. Much of my development work centers on
-          Minecraft, especially plugins that extend what a server can do. I also
-          build tools outside the game, where a browser can be a useful place to
-          look up a recipe or find an explanation before returning to play.
+          I maintain Minecraft plugin projects under GuizhanCraft, and I
+          contribute to SlimefunGuguProject, the group translating Slimefun into
+          Chinese. SlimefunTranslation lets each player see items in their own
+          language without altering the item on the server, so two players can
+          read the same machine differently.
         </p>
         <p>
-          I maintain Minecraft plugin projects under the GuizhanCraft
-          organization and work with SlimefunGuguProject, the Slimefun
-          Simplified Chinese translation group. This side of open-source work
-          matters to me because being able to read an explanation in a familiar
-          language changes how approachable a plugin is. Working on
-          documentation alongside the software gives me a reason to think about
-          what a player needs explained.
+          Most of what I build sits between a game server and the browser.
+          That's why this page is a single HTML file, one stylesheet, and a very
+          small script that saves the theme choice.
         </p>
-        <figure>
-          <picture>
-            <img
-              src="https://cdn.jsdelivr.net/gh/ybw0014/ybw0014@output/github-contribution-grid-snake.svg"
-              alt="A snake moving through contribution graph"
-            />
-          </picture>
-          <figcaption>Contribution graph</figcaption>
-        </figure>
-      </section>
-      <section id="showcase" aria-labelledby="showcase-title">
-        <h2 id="showcase-title">Showcase</h2>
-        <article>
-          <h3>FastMachines</h3>
-          <p>
-            Got tired of putting recipes in shape? Fast machines turn all
-            recipes to shapeless, allowing players to deal with ingredient type
-            and amount only.
-            <a href="https://github.com/GuizhanCraft/FastMachines"
-              >Go to FastMachines repository</a
-            >
-          </p>
-          <ul>
-            <li>
-              Supports vanilla Minecraft crafting recipes and furnace recipes.
-            </li>
-            <li>Supports most standard Slimefun recipes.</li>
-            <li>Supports recipes from famous Slimefun addons.</li>
-          </ul>
-        </article>
-        <article>
-          <h3>SlimefunTranslation</h3>
-          <p>
-            SlimefunTranslation allows players to see items in their own
-            language without changing the original item on server.
+        <h3>Other work</h3>
+        <ul>
+          <li>
+            <strong>SlimefunTranslation</strong>: per-player localization for
+            Slimefun items.
             <a href="https://github.com/GuizhanCraft/SlimefunTranslation"
-              >Go to SlimefunTranslation repository</a
+              >Repository</a
             >
-          </p>
-        </article>
-        <article>
-          <h3>slimefun-helper</h3>
-          <p>
-            My slimefun-helper project is a web-based Slimefun calculator with
-            item ID and recipe lookups. I'm interested in putting those
-            functions in a browser so that looking up an item and working with
-            its recipe can happen in the same place, outside the game.
-            <a href="https://slimefun-helper.guizhanss.net"
-              >Visit Slimefun Helper</a
-            >.
-          </p>
-        </article>
+          </li>
+          <li>
+            <strong>Sky Watch</strong>: a single page weather app built for a web
+            development course, showing sunrise, sunset, and daylight remaining
+            for any city.
+            <a href="https://github.com/ybw0014/f12">Repository</a>
+          </li>
+        </ul>
       </section>
+
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <p>
-          If you'd like to talk about Minecraft plugins or web development, you
-          can find me on GitHub.
+          You can find me on GitHub to discuss Minecraft plugins, web
+          development, or documentation in other languages.
         </p>
         <address>
           GitHub: <a href="https://github.com/ybw0014">@ybw0014</a>
         </address>
       </section>
     </main>
-    <footer>&copy; 2026 Bowen Yao. All rights reserved.</footer>
+    <footer>
+      <p>&copy; 2026 Bowen Yao.</p>
+      <p>
+        Built with HTML, CSS, and one small script. Source on
+        <a href="https://github.com/ybw0014/f1">GitHub</a>.
+      </p>
+    </footer>
 
-    <script src="https://unpkg.com/scrollreveal"></script>
     <script src="main.js"></script>
   </body>
 </html>
